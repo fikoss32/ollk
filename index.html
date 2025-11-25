@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天气卡片</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="weather-card">
+            <div class="search-box">
+                <input type="text" id="cityInput" class="city-input" placeholder="输入城市名称..." autocomplete="off">
+                <button id="searchBtn" class="search-btn">搜索</button>
+            </div>
+
+            <div class="weather-content">
+                <div class="location">
+                    <span id="city" class="city-name">北京</span>
+                    <span id="province" class="province">中国</span>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temperature">
+                        <span id="temp" class="temp-value">--</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="weather-icon">
+                        <svg id="weatherIcon" width="120" height="120" viewBox="0 0 120 120">
+                            <!-- 默认图标 -->
+                            <circle cx="60" cy="45" r="30" fill="currentColor" opacity="0.8"/>
+                            <circle cx="35" cy="70" r="20" fill="currentColor" opacity="0.6"/>
+                            <circle cx="85" cy="70" r="20" fill="currentColor" opacity="0.6"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="weather-desc">
+                    <p id="weather" class="weather-type">晴天</p>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">体感温度</span>
+                        <span id="feelsLike" class="detail-value">--°C</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">湿度</span>
+                        <span id="humidity" class="detail-value">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">风速</span>
+                        <span id="windSpeed" class="detail-value">-- m/s</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">气压</span>
+                        <span id="pressure" class="detail-value">-- hPa</span>
+                    </div>
+                </div>
+
+                <div class="hourly-forecast">
+                    <h3>小时预报</h3>
+                    <div id="hourlyList" class="hourly-list">
+                        <!-- 动态生成小时天气 -->
+                    </div>
+                </div>
+
+                <div class="daily-forecast">
+                    <h3>7天预报</h3>
+                    <div id="dailyList" class="daily-list">
+                        <!-- 动态生成每日天气 -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
